@@ -4,6 +4,7 @@ import numpy as np
 from sensor_msgs.msg import LaserScan
 from math import floor
 import math
+from pathlib import Path
 
 from math import pi as M_PI
 import rclpy
@@ -13,10 +14,12 @@ from nav_msgs.msg import OccupancyGrid
 from geometry_msgs.msg import Pose, PointStamped, Quaternion, Point
 from utilities import *
 
+DEFAULT_MAP = Path(__file__).resolve().parent / "maps" / "room" / "room.yaml"
+
 class mapManipulator(Node):
 
 
-    def __init__(self, filename_: str = "room.yaml", laser_sig=0.01):
+    def __init__(self, filename_: str = str(DEFAULT_MAP), laser_sig=0.01):
         
         
         super().__init__('likelihood_field')
@@ -279,7 +282,7 @@ if __name__=="__main__":
     rclpy.init()
 
     parser=argparse.ArgumentParser()
-    parser.add_argument('--map', type=str, default="./your_map/room.yaml", help='the absolute path to argument')
+    parser.add_argument('--map', type=str, default=str(DEFAULT_MAP), help='path to the map YAML or PGM')
     parser.add_argument('--std', type=float, help='the std', default=0.01)
 
 

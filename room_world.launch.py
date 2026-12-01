@@ -1,4 +1,4 @@
-"""Gazebo + TurtleBot3 in room.sdf, like turtlebot3_house.launch.py but with our map.
+"""Gazebo + TurtleBot3 in maps/room/room.sdf, using the captured room map.
 
 usage: ros2 launch room_world.launch.py [x_pose:=0.0] [y_pose:=0.0]
 """
@@ -14,7 +14,7 @@ from launch.substitutions import LaunchConfiguration
 def generate_launch_description():
     tb3_launch = os.path.join(get_package_share_directory('turtlebot3_gazebo'), 'launch')
     gazebo_launch = os.path.join(get_package_share_directory('gazebo_ros'), 'launch')
-    world = os.path.join(os.path.dirname(os.path.realpath(__file__)), 'room.sdf')
+    world = os.path.join(os.path.dirname(os.path.realpath(__file__)), 'maps', 'room', 'room.sdf')
 
     def include(path, **args):
         return IncludeLaunchDescription(PythonLaunchDescriptionSource(path), launch_arguments=args.items())

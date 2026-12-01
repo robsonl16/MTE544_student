@@ -5,10 +5,10 @@ from a_star import *
 POINT_PLANNER=0; TRAJECTORY_PLANNER=1
 
 class planner:
-    def __init__(self, type_, mapName="room"):
+    def __init__(self, type_, mapName=None):
 
         self.type=type_
-        self.mapName=mapName
+        self.mapName=str(DEFAULT_MAP) if mapName is None else mapName
 
     
     def plan(self, startPose, endPose):
@@ -31,7 +31,7 @@ class planner:
         # PART 5 Create the cost-map, the laser_sig is 
         # the standard deviation for the gausiian for which
         # the mean is located on the occupant grid. 
-        self.m_utilites=mapManipulator(laser_sig=0.3) # 0.3 m spread inflates walls so paths keep clearance
+        self.m_utilites=mapManipulator(filename_=self.mapName, laser_sig=0.3) # 0.3 m spread inflates walls so paths keep clearance
             
         self.costMap=self.m_utilites.make_likelihood_field()
         

@@ -1,6 +1,7 @@
 """Turn a nav2 map (room.yaml + room.pgm) into a Gazebo Classic world with the walls extruded.
 
-usage: python3 map_to_world.py room.yaml        -> writes room.sdf (world name "room")
+usage: python3 map_to_world.py maps/room/room.yaml
+       -> writes maps/room/room.sdf (world name "room")
 """
 import argparse
 import os
@@ -117,7 +118,7 @@ def _self_check() -> None:
 if __name__ == "__main__":
     _self_check()
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("yaml", nargs="?", default="room.yaml")
+    parser.add_argument("yaml", nargs="?", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "maps", "room", "room.yaml"))
     parser.add_argument("-o", "--out", help="output .sdf (default: <yaml name>.sdf); its name is the world name")
     args = parser.parse_args()
     out = args.out or os.path.splitext(args.yaml)[0] + ".sdf"
