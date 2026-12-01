@@ -31,7 +31,7 @@ class planner:
         # PART 5 Create the cost-map, the laser_sig is 
         # the standard deviation for the gausiian for which
         # the mean is located on the occupant grid. 
-        self.m_utilites=mapManipulator(laser_sig=0.3)
+        self.m_utilites=mapManipulator(laser_sig=0.3) # 0.3 m spread inflates walls so paths keep clearance
             
         self.costMap=self.m_utilites.make_likelihood_field()
         
@@ -48,11 +48,11 @@ class planner:
         endPose=self.m_utilites.position_2_cell(endPoseCart)
         
         # PART 5 convert the cell pixels into the cartesian coordinates
-        pixel_path = search(self.costMap, startPose, endPose, use_euclidean=False)
+        pixel_path = search(self.costMap, startPose, endPose, use_euclidean=False) # A* in cell coordinates, manhattan heuristic
         if pixel_path is None:
             print("no path found, pick a goal in open space")
             return None
-        Path = list(map(self.m_utilites.cell_2_position, pixel_path))
+        Path = list(map(self.m_utilites.cell_2_position, pixel_path)) # cells -> [x, y] in metres
 
         # PART 5 return the path as list of [x,y]
         return Path

@@ -131,7 +131,7 @@ def search(maze, start, end, use_euclidean=True):
                 d) else move the child to yet_to_visit dict
     """
     # TODO PART 4 find maze has got how many rows and columns
-    no_rows, no_columns = maze.shape
+    no_rows, no_columns = maze.shape # rows = height, columns = width
 
     # Loop until you find the end
 
@@ -171,7 +171,7 @@ def search(maze, start, end, use_euclidean=True):
             moves_to_try = 8
 
         for i in range(moves_to_try):
-            child_position = (current_node.position[0] + move[i][0], current_node.position[1] + move[i][1])
+            child_position = (current_node.position[0] + move[i][0], current_node.position[1] + move[i][1]) # neighbouring cell
 
         # for new_position in move:
 
@@ -179,7 +179,7 @@ def search(maze, start, end, use_euclidean=True):
             node_position = child_position
 
             # TODO PART 4 Make sure within range (check if within maze boundary)
-            if not ((0 <= node_position[0] < no_rows) and (0 <= node_position[1] < no_columns)):
+            if not ((0 <= node_position[0] < no_rows) and (0 <= node_position[1] < no_columns)): # skip cells outside the map
                 continue
 
             # Make sure walkable terrain. A cell over the threshold is still allowed if it is
@@ -200,7 +200,7 @@ def search(maze, start, end, use_euclidean=True):
         for child in children:
 
             # TODO PART 4 Child is on the visited dict (use get method to check if child is in visited dict, if not found then default value is False)
-            if (visited_dict.get(child.position, False) is True):
+            if (visited_dict.get(child.position, False) is True): # already expanded, skip
                 continue
 
             # TODO PART 4 Create the f, g, and h values
@@ -208,7 +208,7 @@ def search(maze, start, end, use_euclidean=True):
             # penalty for cells near obstacles so the path keeps its distance (h stays admissible, penalty >= 0)
             child.g += OBSTACLE_COST_WEIGHT * maze[child.position[0], child.position[1]]
             # Heuristic costs calculated here, this is using eucledian distance
-            child.h = heuristic_distance(child.position, end_node.position, use_euclidean)
+            child.h = heuristic_distance(child.position, end_node.position, use_euclidean) # euclidean or manhattan based on use_euclidean bool variable
 
             child.f = child.g + child.h
 
